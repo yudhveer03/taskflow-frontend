@@ -3,17 +3,17 @@ import { useDashboard } from '../hooks/useDashboard';
 
 const Dashboard = () => {
     const {
-        boards,
-        showModal,
-        setShowModal,
-        newBoard,
-        setNewBoard,
-        error,
-        loading,
-        navigate,
-        handleCreateBoard,
-        handleLogout
-    } = useDashboard();
+            boards,
+            showModal,
+            setShowModal,
+            newBoard,
+            setNewBoard,
+            error,
+            loading,
+            navigate,
+            handleCreateBoard,
+            handleLogout
+        } = useDashboard();
 
     return (
         <div className="min-h-screen bg-gray-50 text-gray-900 flex flex-col">

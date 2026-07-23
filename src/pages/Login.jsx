@@ -21,8 +21,6 @@ const Login = () => {
                     password: formData.password
             });
 
-            // Token securely save karein
-            localStorage.setItem('token', response.data.token);
 
             // Dashboard par redirect karein
             navigate('/dashboard');
