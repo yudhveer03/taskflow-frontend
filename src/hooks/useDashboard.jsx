@@ -106,8 +106,7 @@ export const useDashboard = () => {
         try {
             await API.post("/api/auth/logout");
 
-            // REMOVE THIS:
-            // localStorage.removeItem("token");
+            localStorage.removeItem("token");
 
             navigate("/login");
 
