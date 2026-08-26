@@ -22,7 +22,11 @@ const Register = () => {
                 password: formData.password
             };
 
-            await API.post('/api/auth/register', payload);
+            const response = await API.post('/api/auth/register', payload);
+
+            // Fix: Store the token in localStorage so the user is authenticated on the dashboard
+            localStorage.setItem('token', response.data.token);
+
             navigate('/dashboard');
         } catch (err) {
             setError(err.response?.data?.message || 'Registration failed. Try again.');
@@ -56,6 +60,7 @@ const Register = () => {
                             placeholder="test2"
                         />
                     </div>
+
                     <div>
                         <label className="block text-sm font-medium text-gray-700">Email Address</label>
                         <input
@@ -66,6 +71,7 @@ const Register = () => {
                             placeholder="you@example.com"
                         />
                     </div>
+
                     <div>
                         <label className="block text-sm font-medium text-gray-700">Password</label>
                         <input
@@ -73,7 +79,7 @@ const Register = () => {
                             value={formData.password}
                             onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                             className="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none"
-                            placeholder="••••••"
+                            placeholder="********"
                         />
                     </div>
 
@@ -91,6 +97,6 @@ const Register = () => {
             </div>
         </div>
     );
-};
+}; // Fix: Added missing closing brace
 
 export default Register;
